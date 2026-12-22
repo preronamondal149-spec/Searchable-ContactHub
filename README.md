@@ -1,2 +1,126 @@
-# Searchable-ContactHub
-ContactHub is a application which is searchable contact directory
+# ContactHub
+
+## Searchable Contact Directory
+
+ContactHub is a web-based contact directory developed as an internship project.
+
+It allows users to search and filter mentors, judges, and sponsors using hardcoded sample data.
+
+## Features
+
+- Search contacts by name, organization or designation
+- Filter contacts by category
+- Display professional contact information
+- Hardcoded sample data
+- Type-safe contact definitions
+- Professional header
+- Interactive search and category filter components
+- Reusable contact cards
+- Clickable email and phone links
+
+## Contact Categories
+
+- All
+- Mentors
+- Judges
+- Sponsors
+
+## Technology Stack
+
+- React.js
+- TypeScript
+- Vite
+- CSS
+- Lucide React
+
+## Project Structure
+
+```text
+src/
+├── components/
+│   ├── Header.tsx
+│   ├── SearchBar.tsx
+│   ├── CategoryFilter.tsx
+│   └── ContactCard.tsx
+├── data/
+│   └── contacts.ts
+├── types/
+│   └── Contact.ts
+├── styles/
+│   ├── Header.css
+│   ├── SearchBar.css
+│   ├── CategoryFilter.css
+│   └── ContactCard.css
+├── assets/
+├── App.tsx
+├── App.css
+├── index.css
+└── main.tsx
+```
+
+## Sample Contact Data
+
+The application contains 9 fictional sample contacts.
+
+- 3 Mentors
+- 3 Judges
+- 3 Sponsors
+
+Each contact includes an ID, name, email, phone number, category, organization, designation and card background color.
+
+## Completed Components
+
+### Header
+- ContactHub branding
+- Contact directory icon
+- Project subtitle
+
+### Search Bar
+- Controlled search input
+- Search icon
+- Search callback
+
+### Category Filter
+- All, Mentors, Judges and Sponsors buttons
+- Active category highlighting
+- Category icons
+
+### Contact Card
+- Contact initials avatar
+- Name and designation
+- Category badge
+- Organization details
+- Clickable email and phone links
+- Hover effects
+
+## Project Status
+
+- [x] Phase 1: Project initialization
+- [x] Phase 2: Folder structure
+- [x] Phase 3: Contact types
+- [x] Phase 4: Sample contact data
+- [x] Phase 5: Header component
+- [x] Phase 6: Search bar
+- [x] Phase 7: Category filters
+- [x] Phase 8: Contact cards
+- [ ] Phase 9: Application integration
+- [ ] Phase 10: CSS styling
+- [ ] Phase 11: Responsive design
+- [ ] Phase 12: Testing
+- [ ] Phase 13: GitHub upload
+- [ ] Phase 14: Vercel deployment
+
+## Installation
+
+```bash
+npm install
+npm run dev
+```
+
+## Deployment
+
+Planned deployment on Vercel.
+
+## Project Purpose
+
+This project demonstrates frontend development, component-based architecture, TypeScript, searching, filtering, and responsive web design.
