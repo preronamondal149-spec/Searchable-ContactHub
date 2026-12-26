@@ -7,6 +7,7 @@ import AddContact from "./components/AddContact";
 import AdminLogin from "./components/AdminLogin";
 import { supabase } from "./lib/supabase";
 import AdminDashboard from "./components/AdminDashboard";
+import DeleteConfirm from "./components/DeleteConfirm";
 
 import type {
   Category,
@@ -30,11 +31,27 @@ function App() {
   const [editingContact, setEditingContact] =
     useState<Contact | null>(null);
 
+    const [deleteContact, setDeleteContact] =
+  useState<Contact | null>(null);
+
+const [notification, setNotification] =
+  useState("");
+
   const [showLogin, setShowLogin] = useState(false);
   const [isAdmin, setIsAdmin] = useState(false);
   const [checkingAuth, setCheckingAuth] = useState(true);
   const [loadingContacts, setLoadingContacts] = useState(true);
   const [error, setError] = useState("");
+
+  useEffect(() => {
+  if (!notification) return;
+
+  const timer = window.setTimeout(() => {
+    setNotification("");
+  }, 3000);
+
+  return () => window.clearTimeout(timer);
+}, [notification]);
 
   // Load contacts from Supabase
   async function loadContacts() {
@@ -125,6 +142,11 @@ function App() {
     setSearchTerm("");
     setSelectedCategory("All");
 
+    setNotification(
+  id !== undefined
+    ? "Contact updated successfully!"
+    : "Contact added successfully!"
+);
     return true;
   };
 
@@ -137,30 +159,39 @@ function App() {
   };
 
   // Delete contact from database
-  const handleDeleteContact = async (id: number) => {
-    if (!isAdmin) return;
+  const handleDeleteContact = (id: number) => {
+  if (!isAdmin) return;
 
-    const confirmed = window.confirm(
-      "Are you sure you want to permanently delete this contact?"
+  const contact = contactList.find(
+    (item) => item.id === id
+  );
+
+  if (contact) {
+    setDeleteContact(contact);
+  }
+};
+
+const confirmDelete = async () => {
+  if (!isAdmin || !deleteContact) return;
+
+  const { data, error } = await supabase
+    .from("contacts")
+    .delete()
+    .eq("id", deleteContact.id)
+    .select("id");
+
+  if (error || !data?.length) {
+    window.alert(
+      error?.message ?? "Contact could not be deleted."
     );
+    return;
+  }
 
-    if (!confirmed) return;
+  setDeleteContact(null);
+  setNotification("Contact deleted successfully!");
 
-    const { data, error } = await supabase
-      .from("contacts")
-      .delete()
-      .eq("id", id)
-      .select("id");
-
-    if (error || !data?.length) {
-      window.alert(
-        error?.message ?? "Contact could not be deleted."
-      );
-      return;
-    }
-
-    await loadContacts();
-  };
+  await loadContacts();
+};
 
   // Admin logout
   const handleLogout = async () => {
@@ -322,6 +353,18 @@ function App() {
           onClose={closeForm}
         />
       )}
+      {isAdmin && deleteContact && (
+  <DeleteConfirm
+    name={deleteContact.name}
+    onConfirm={confirmDelete}
+    onCancel={() => setDeleteContact(null)}
+  />
+)}
+{notification && (
+  <div className="success-toast" role="status">
+    {notification}
+  </div>
+)}
     </div>
   );
 }

@@ -140,3 +140,12 @@ This project demonstrates frontend development, component-based architecture, Ty
 - Displays category-wise contact statistics.
 - Automatically updates after contact changes.
 - Responsive dashboard cards.
+
+### Contact Management Notifications
+
+- Custom delete confirmation popup.
+- Cancel option to prevent accidental deletion.
+- Success notifications for adding contacts.
+- Success notifications for editing contacts.
+- Success notifications for deleting contacts.
+- Notifications automatically disappear after 3 seconds.

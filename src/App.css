@@ -77,3 +77,15 @@
 .add-contact-btn:hover {
   background-color: #1d4ed8;
 }
+
+.success-toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  background: #16a34a;
+  color: white;
+  padding: 14px 22px;
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+  z-index: 1100;
+}
