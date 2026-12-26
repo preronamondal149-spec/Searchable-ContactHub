@@ -11,12 +11,14 @@ import "../styles/ContactCard.css";
 
 interface ContactCardProps {
   contact: Contact;
+  isAdmin: boolean;
   onEdit: (contact: Contact) => void;
   onDelete: (id: number) => void;
 }
 
 function ContactCard({
   contact,
+  isAdmin,
   onEdit,
   onDelete,
 }: ContactCardProps) {
@@ -66,25 +68,27 @@ function ContactCard({
         </p>
       </div>
 
-      <div className="contact-actions">
-        <button
-          type="button"
-          className="edit-contact-btn"
-          onClick={() => onEdit(contact)}
-        >
-          <Pencil size={16} />
-          Edit
-        </button>
+      {isAdmin && (
+        <div className="contact-actions">
+          <button
+            type="button"
+            className="edit-contact-btn"
+            onClick={() => onEdit(contact)}
+          >
+            <Pencil size={16} />
+            Edit
+          </button>
 
-        <button
-          type="button"
-          className="delete-contact-btn"
-          onClick={() => onDelete(contact.id)}
-        >
-          <Trash2 size={16} />
-          Delete
-        </button>
-      </div>
+          <button
+            type="button"
+            className="delete-contact-btn"
+            onClick={() => onDelete(contact.id)}
+          >
+            <Trash2 size={16} />
+            Delete
+          </button>
+        </div>
+      )}
     </article>
   );
 }

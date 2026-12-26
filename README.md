@@ -124,3 +124,12 @@ Planned deployment on Vercel.
 ## Project Purpose
 
 This project demonstrates frontend development, component-based architecture, TypeScript, searching, filtering, and responsive web design.
+
+### Role-Based Contact Directory
+
+- Public users can view, search and filter contacts.
+- Admins can add, edit and delete contacts.
+- Modern contact cards are shared across user roles.
+- Supabase provides persistent database storage.
+- Supabase Row Level Security restricts database
+  modifications to authorized administrators.

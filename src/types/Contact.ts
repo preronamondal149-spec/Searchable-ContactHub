@@ -10,3 +10,6 @@ export interface Contact {
   designation: string;
   color: string;
 }
+
+// Contact details before the database generates an ID
+export type NewContact = Omit<Contact, "id">;

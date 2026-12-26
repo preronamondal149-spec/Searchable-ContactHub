@@ -1,10 +1,14 @@
 import { useState } from "react";
 import type { FormEvent } from "react";
-import type { Contact, Category } from "../types/Contact";
+import type {
+  Contact,
+  Category,
+  NewContact
+} from "../types/Contact";
 import "../styles/AddContact.css";
 
 interface AddContactProps {
-  onAdd: (contact: Contact) => void;
+  onAdd: (contact: NewContact, id?: number) => Promise<boolean>;
   onClose: () => void;
   editingContact?: Contact;
 }
@@ -17,21 +21,27 @@ function AddContact({
   const [name, setName] = useState(editingContact?.name ?? "");
   const [email, setEmail] = useState(editingContact?.email ?? "");
   const [phone, setPhone] = useState(editingContact?.phone ?? "");
+
   const [organization, setOrganization] = useState(
     editingContact?.organization ?? ""
   );
+
   const [designation, setDesignation] = useState(
     editingContact?.designation ?? ""
   );
+
   const [category, setCategory] = useState<Category>(
     editingContact?.category ?? "Mentors"
   );
 
-  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const [saving, setSaving] = useState(false);
+
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
-    const contact: Contact = {
-      id: editingContact?.id ?? Date.now(),
+    if (saving) return;
+
+    const contact: NewContact = {
       name: name.trim(),
       email: email.trim(),
       phone: phone.trim(),
@@ -42,12 +52,21 @@ function AddContact({
         category === "Mentors"
           ? "#dbeafe"
           : category === "Judges"
-          ? "#ede9fe"
-          : "#dcfce7",
+            ? "#ede9fe"
+            : "#dcfce7",
     };
 
-    onAdd(contact);
-    onClose();
+    setSaving(true);
+
+    try {
+      const saved = await onAdd(contact, editingContact?.id);
+
+      if (saved) {
+        onClose();
+      }
+    } finally {
+      setSaving(false);
+    }
   };
 
   return (
@@ -108,12 +127,24 @@ function AddContact({
           </select>
 
           <div className="add-contact-actions">
-            <button type="button" onClick={onClose}>
+            <button
+              type="button"
+              onClick={onClose}
+              disabled={saving}
+            >
               Cancel
             </button>
 
-            <button type="submit" className="save-contact-btn">
-              {editingContact ? "Update Contact" : "Save Contact"}
+            <button
+              type="submit"
+              className="save-contact-btn"
+              disabled={saving}
+            >
+              {saving
+                ? "Saving..."
+                : editingContact
+                  ? "Update Contact"
+                  : "Save Contact"}
             </button>
           </div>
         </form>
