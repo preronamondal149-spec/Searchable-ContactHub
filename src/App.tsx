@@ -6,6 +6,7 @@ import ContactCard from "./components/ContactCard";
 import AddContact from "./components/AddContact";
 import AdminLogin from "./components/AdminLogin";
 import { supabase } from "./lib/supabase";
+import AdminDashboard from "./components/AdminDashboard";
 
 import type {
   Category,
@@ -222,6 +223,9 @@ function App() {
       <Header />
 
       <main className="directory-container">
+        {isAdmin && (
+  <AdminDashboard contacts={contactList} />
+)}
         <section className="directory-intro">
           <h2>Contact Directory</h2>
 

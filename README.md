@@ -133,3 +133,10 @@ This project demonstrates frontend development, component-based architecture, Ty
 - Supabase provides persistent database storage.
 - Supabase Row Level Security restricts database
   modifications to authorized administrators.
+  ### Admin Dashboard
+
+- Admin-only dashboard.
+- Displays total contact count.
+- Displays category-wise contact statistics.
+- Automatically updates after contact changes.
+- Responsive dashboard cards.
