@@ -157,3 +157,94 @@ This project demonstrates frontend development, component-based architecture, Ty
 - Show/hide password functionality.
 - Admin access verification.
 - Loading and error messages.
+
+# ContactHub
+
+ContactHub is a modern, searchable contact directory built using React, TypeScript, Vite and Supabase.
+
+## Features
+
+### Public User
+- View all contacts
+- Search contacts
+- Filter contacts by category
+- Responsive modern interface
+
+### Admin
+- Secure admin login
+- Add new contacts
+- Edit existing contacts
+- Delete contacts with confirmation
+- View dashboard statistics
+- Success notifications
+
+## Contact Categories
+- Mentors
+- Judges
+- Sponsors
+
+## Tech Stack
+- React.js
+- TypeScript
+- Vite
+- CSS
+- Lucide React
+- Supabase
+- Git & GitHub
+- Vercel
+
+## Database
+
+Supabase is used for:
+- Permanent contact storage
+- Admin authentication
+- Database access control
+- Contact management
+
+## Project Structure
+
+src/
+- components/
+- styles/
+- lib/
+- types/
+- data/
+- App.tsx
+- main.tsx
+
+## Installation
+
+Clone the repository and open the project folder.
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+## Environment Variables
+
+Create a `.env` file in the root directory.
+
+```env
+VITE_SUPABASE_URL=your_supabase_url
+VITE_SUPABASE_ANON_KEY=your_supabase_anon_key
+```
+
+## Run Locally
+
+```bash
+npm run dev
+```
+
+## Production Build
+
+```bash
+npm run build
+```
+
+## Deployment
+- Vercel
+
+## Author
+ContactHub Project
